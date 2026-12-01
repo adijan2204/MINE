@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10090f" />
+    <title>A little something for you</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              forest: "#10090f",
+            },
+            fontFamily: {
+              display: ["Georgia", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background:
+          radial-gradient(ellipse at 50% 25%, rgb(137 45 83 / 36%), transparent 45%),
+          radial-gradient(ellipse at 12% 80%, rgb(119 47 76 / 18%), transparent 32%),
+          radial-gradient(ellipse at 90% 15%, rgb(196 111 139 / 13%), transparent 28%),
+          #10090f;
+      }
+
+      .ambient-glow {
+        position: absolute;
+        z-index: 0;
+        inset: -20%;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse at 25% 35%, rgb(225 93 143 / 15%), transparent 35%),
+          radial-gradient(ellipse at 75% 65%, rgb(155 56 111 / 17%), transparent 38%);
+        animation: glow-drift 18s ease-in-out infinite alternate, ambient-pulse 6s ease-in-out infinite;
+      }
+
+      .glass {
+        background: linear-gradient(145deg, rgb(42 20 34 / 90%), rgb(18 10 17 / 94%));
+        border: 1px solid rgb(238 167 192 / 22%);
+        box-shadow: 0 28px 100px rgb(0 0 0 / 48%), 0 0 55px rgb(173 69 112 / 10%), 0 0 38px rgb(238 167 192 / 6%);
+        backdrop-filter: blur(22px);
+      }
+
+      .love-card {
+        animation:
+          card-arrive 1.1s cubic-bezier(0.2, 0.75, 0.25, 1) both,
+          card-glow 5s 1.1s ease-in-out infinite;
+      }
+
+      #surprise-screen.glow-active > .glass {
+        animation:
+          fade-in 1.2s ease both,
+          card-glow 5s 1.2s ease-in-out infinite;
+      }
+
+      .script-font {
+        font-family: "Brush Script MT", "Segoe Script", cursive;
+        font-weight: 400;
+      }
+
+      .heart-beat {
+        animation: heart-beat 2.4s ease-in-out infinite, heart-light 3.4s ease-in-out infinite;
+      }
+
+      .photo-frame {
+        box-shadow: 0 0 0 6px rgb(255 255 255 / 3%), 0 18px 55px rgb(0 0 0 / 35%);
+        animation:
+          frame-arrive 1.4s 0.2s ease both,
+          photo-glow 5.5s 1.6s ease-in-out infinite;
+      }
+
+      .photo-image {
+        opacity: 0;
+        transform: scale(1.08);
+        transition: opacity 1.8s ease, transform 8s ease-out;
+      }
+
+      .photo-image.photo-visible {
+        opacity: 0.5;
+        transform: scale(1);
+      }
+
+      .rose-divider::before,
+      .rose-divider::after {
+        content: "✦";
+        margin: 0 12px;
+        color: rgb(238 167 192 / 75%);
+        animation: twinkle 2.8s ease-in-out infinite;
+      }
+
+      .rose-divider::after {
+        animation-delay: 1.4s;
+      }
+
+      .fade-in {
+        animation: fade-in 1.2s ease both;
+      }
+
+      .proposal-arrive {
+        animation: proposal-arrive 1.1s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+      }
+
+      .romantic-glow {
+        animation: button-glow 3.6s ease-in-out infinite;
+      }
+
+      .heart-burst-layer {
+        position: absolute;
+        z-index: 50;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .heart-burst {
+        position: absolute;
+        bottom: -3rem;
+        left: var(--heart-x);
+        color: var(--heart-color);
+        font-size: var(--heart-size);
+        line-height: 1;
+        opacity: 0;
+        filter: drop-shadow(0 0 10px rgb(243 142 180 / 45%));
+        animation: heart-rise var(--heart-duration) cubic-bezier(0.2, 0.65, 0.35, 1) var(--heart-delay) forwards;
+      }
+
+      @media (max-width: 639px) {
+        #surprise-screen {
+          position: fixed;
+          inset: 0;
+          z-index: 20;
+          width: 100%;
+          max-width: none;
+          height: 100vh;
+          height: 100dvh;
+        }
+
+        #surprise-screen > .glass {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          padding: 0;
+          overflow: hidden;
+          border: 0;
+          border-radius: 0;
+          background: #10090f;
+          box-shadow: none;
+          backdrop-filter: none;
+        }
+
+        .surprise-heading {
+          position: absolute;
+          z-index: 4;
+          top: calc(22px + env(safe-area-inset-top));
+          right: 12px;
+          left: 12px;
+          margin: 0;
+          font-size: 2rem;
+          text-shadow: 0 2px 12px rgb(0 0 0 / 80%);
+        }
+
+        .surprise-subheading {
+          position: absolute;
+          z-index: 4;
+          top: calc(68px + env(safe-area-inset-top));
+          right: 8px;
+          left: 8px;
+          margin: 0;
+          text-shadow: 0 2px 10px rgb(0 0 0 / 90%);
+        }
+
+        #surprise-screen .photo-frame {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          max-width: none;
+          height: 100%;
+          aspect-ratio: auto;
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
+        }
+
+        #typed-message {
+          min-height: 0;
+          font-size: clamp(1.05rem, 5vw, 1.4rem);
+          line-height: 1.55;
+        }
+
+        .proposal-controls {
+          position: absolute;
+          z-index: 4;
+          right: 16px;
+          bottom: calc(88px + env(safe-area-inset-bottom));
+          left: 16px;
+          margin: 0;
+        }
+
+        #proposal-question {
+          margin: 0 0 12px;
+          font-size: clamp(2rem, 9vw, 2.8rem);
+          text-shadow: 0 2px 12px rgb(0 0 0 / 85%);
+        }
+
+        #answer-actions {
+          margin: 0;
+          gap: 10px;
+        }
+
+        #answer-actions button {
+          min-height: 48px;
+          width: min(100%, 280px);
+        }
+
+        #yes-message {
+          margin: 0;
+          font-size: clamp(1.8rem, 8vw, 2.4rem);
+          text-shadow: 0 2px 12px rgb(0 0 0 / 85%);
+        }
+
+        #surprise-screen > .script-font {
+          display: none;
+        }
+      }
+
+      .float {
+        animation: float 5s ease-in-out infinite, heart-glimmer 3.8s ease-in-out infinite;
+      }
+
+      .cursor::after {
+        content: "|";
+        color: #f0a8c1;
+        animation: blink 0.8s steps(2, start) infinite;
+      }
+
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes card-arrive {
+        from {
+          opacity: 0;
+          transform: translateY(22px) scale(0.96);
+          filter: blur(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+          filter: blur(0);
+        }
+      }
+
+      @keyframes frame-arrive {
+        from {
+          opacity: 0;
+          transform: translateY(16px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes proposal-arrive {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.96);
+          letter-spacing: 0.08em;
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+          letter-spacing: normal;
+        }
+      }
+
+      @keyframes glow-drift {
+        from {
+          transform: translate3d(-2%, -1%, 0) scale(0.96);
+          opacity: 0.65;
+        }
+        to {
+          transform: translate3d(2%, 1%, 0) scale(1.06);
+          opacity: 1;
+        }
+      }
+
+      @keyframes ambient-pulse {
+        0%, 100% {
+          filter: brightness(0.88) saturate(0.95);
+        }
+        50% {
+          filter: brightness(1.18) saturate(1.12);
+        }
+      }
+
+      @keyframes card-glow {
+        0%, 100% {
+          box-shadow: 0 28px 100px rgb(0 0 0 / 48%), 0 0 42px rgb(173 69 112 / 8%), 0 0 24px rgb(238 167 192 / 4%);
+        }
+        50% {
+          box-shadow: 0 28px 100px rgb(0 0 0 / 48%), 0 0 72px rgb(213 83 145 / 21%), 0 0 44px rgb(238 167 192 / 12%);
+        }
+      }
+
+      @keyframes photo-glow {
+        0%, 100% {
+          box-shadow: 0 0 0 6px rgb(255 255 255 / 3%), 0 18px 55px rgb(0 0 0 / 35%), 0 0 18px rgb(227 115 159 / 9%);
+        }
+        50% {
+          box-shadow: 0 0 0 6px rgb(255 220 234 / 7%), 0 18px 55px rgb(0 0 0 / 35%), 0 0 38px rgb(227 115 159 / 25%);
+        }
+      }
+
+      @keyframes button-glow {
+        0%, 100% {
+          box-shadow: 0 0 14px rgb(225 93 143 / 16%), 0 8px 22px rgb(0 0 0 / 18%);
+          filter: brightness(1);
+        }
+        50% {
+          box-shadow: 0 0 28px rgb(243 142 180 / 43%), 0 8px 26px rgb(0 0 0 / 24%);
+          filter: brightness(1.08);
+        }
+      }
+
+      @keyframes heart-light {
+        0%, 100% {
+          filter: drop-shadow(0 0 3px rgb(243 142 180 / 20%));
+        }
+        50% {
+          filter: drop-shadow(0 0 12px rgb(243 142 180 / 78%));
+        }
+      }
+
+      @keyframes heart-glimmer {
+        0%, 100% {
+          opacity: 0.55;
+          filter: drop-shadow(0 0 0 rgb(243 142 180 / 0%));
+        }
+        50% {
+          opacity: 1;
+          filter: drop-shadow(0 0 8px rgb(243 142 180 / 40%));
+        }
+      }
+
+      @keyframes twinkle {
+        0%, 100% {
+          opacity: 0.5;
+          text-shadow: 0 0 0 rgb(243 142 180 / 0%);
+        }
+        50% {
+          opacity: 1;
+          text-shadow: 0 0 10px rgb(243 142 180 / 70%);
+        }
+      }
+
+      @keyframes heart-rise {
+        0% {
+          opacity: 0;
+          transform: translate3d(0, 0, 0) rotate(-12deg) scale(0.65);
+        }
+        12% {
+          opacity: 1;
+        }
+        75% {
+          opacity: 0.9;
+        }
+        100% {
+          opacity: 0;
+          transform: translate3d(var(--heart-drift), -115vh, 0) rotate(24deg) scale(1.25);
+        }
+      }
+
+      @keyframes float {
+        0%, 100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      @keyframes blink {
+        to {
+          visibility: hidden;
+        }
+      }
+
+      @keyframes heart-beat {
+        0%, 100% {
+          transform: scale(1);
+        }
+        8%, 20% {
+          transform: scale(1.12);
+        }
+        14%, 26% {
+          transform: scale(1);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen text-rose-50 antialiased">
+    <main class="relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-12">
+      <div class="ambient-glow" aria-hidden="true"></div>
+      <div id="heart-burst-layer" class="heart-burst-layer" aria-hidden="true"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <span class="float absolute left-[12%] top-[17%] text-rose-200/50">♡</span>
+        <span class="float absolute right-[15%] top-[24%] text-pink-200/30" style="animation-delay: 1s">✧</span>
+        <span class="float absolute bottom-[18%] left-[20%] text-rose-100/35" style="animation-delay: 2s">♡</span>
+        <span class="float absolute bottom-[22%] right-[12%] text-pink-300/40" style="animation-delay: 0.5s">✦</span>
+      </div>
+
+      <section id="login-screen" class="glass love-card relative z-10 w-full max-w-md rounded-3xl p-8 text-center sm:p-10">
+        <div class="heart-beat mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-rose-200/25 bg-rose-200/10 text-3xl text-rose-200">
+          ♡
+        </div>
+        <p class="rose-divider mb-3 text-[10px] font-medium uppercase tracking-[0.28em] text-rose-100/75">A little love note</p>
+        <h1 class="font-display text-4xl italic leading-tight text-white sm:text-5xl">To the one<br />my heart chose</h1>
+        <p class="script-font mx-auto mt-4 max-w-xs text-2xl text-pink-100/75">
+          I made a tiny corner of the world just for you.
+        </p>
+
+        <form id="login-form" class="mt-8">
+          <label for="password" class="sr-only">Our special password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="off"
+            placeholder="Our special password"
+            class="w-full rounded-xl border border-rose-100/15 bg-black/25 px-4 py-3.5 text-center tracking-[0.12em] text-white outline-none transition placeholder:tracking-normal placeholder:text-rose-100/35 focus:border-rose-200/50 focus:ring-2 focus:ring-rose-200/10"
+            required
+          />
+          <p id="login-error" class="mt-3 hidden text-sm text-rose-300" role="alert">That’s not quite it, love. Try again ♡</p>
+          <button
+            type="submit"
+            class="romantic-glow mt-4 w-full rounded-xl bg-gradient-to-r from-rose-300 to-pink-200 px-5 py-3.5 font-semibold text-rose-950 shadow-lg shadow-rose-950/30 transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-rose-100 focus:ring-offset-2 focus:ring-offset-forest"
+          >
+            Open your love note <span aria-hidden="true">♡</span>
+          </button>
+        </form>
+        <p class="script-font mt-6 text-xl text-rose-100/60">A tiny key for my whole heart.</p>
+      </section>
+
+      <section id="surprise-screen" class="relative z-10 hidden w-full max-w-2xl text-center" aria-live="polite">
+        <div class="glass fade-in overflow-hidden rounded-3xl p-5 sm:p-8">
+          <p class="surprise-heading script-font mb-1 text-3xl text-rose-100 sm:text-4xl">For my favourite person</p>
+          <p class="surprise-subheading rose-divider mb-5 text-[10px] font-medium uppercase tracking-[0.25em] text-pink-100/65">my safest place · my softest feeling</p>
+          <div class="photo-frame relative mx-auto aspect-[4/3] w-full max-w-lg overflow-hidden rounded-2xl border border-rose-100/25 bg-black/30">
+            <img
+              id="surprise-image"
+              data-src="your-image.png"
+              alt="A favourite memory of us"
+              class="photo-image absolute inset-0 h-full w-full object-cover"
+            />
+            <div id="image-placeholder" class="absolute inset-0 z-[1] flex flex-col items-center justify-center gap-3 px-6 text-rose-100/60">
+              <span class="heart-beat text-5xl text-rose-200/80" aria-hidden="true">♡</span>
+              <span class="text-sm">Our favourite memory goes here · <strong class="text-rose-100/85">your-image.png</strong></span>
+            </div>
+            <div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-forest/70 via-forest/20 to-black/30"></div>
+            <div class="absolute inset-0 z-[3] flex flex-col items-center justify-center px-6 py-5 sm:px-12">
+              <p class="mb-3 text-[10px] font-medium uppercase tracking-[0.28em] text-rose-100/90 drop-shadow">A message from my heart</p>
+              <p id="typed-message" class="min-h-24 max-w-lg font-display text-lg italic leading-relaxed text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-2xl"></p>
+            </div>
+          </div>
+
+          <div class="proposal-controls mx-auto mt-7 max-w-lg">
+            <p id="proposal-question" class="script-font mt-4 hidden text-4xl text-rose-100 sm:text-5xl">Will you be my forever? ♡</p>
+            <div id="answer-actions" class="mt-6 hidden flex-col items-center justify-center gap-3 sm:flex-row">
+              <button id="yes-button" type="button" class="romantic-glow rounded-xl bg-gradient-to-r from-rose-300 to-pink-200 px-7 py-3 font-semibold text-rose-950 shadow-lg shadow-black/20 transition hover:scale-105 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-rose-100">
+                Yes, always ♡
+              </button>
+              <button id="of-course-button" type="button" class="rounded-xl border border-rose-100/25 px-7 py-3 font-medium text-rose-50/85 transition hover:border-rose-100/55 hover:bg-rose-100/5 focus:outline-none focus:ring-2 focus:ring-rose-100">
+                Of course!
+              </button>
+            </div>
+            <p id="yes-message" class="script-font mt-5 hidden text-3xl text-rose-100 sm:text-4xl">You just made me the happiest person. I love you 3000 ♡</p>
+          </div>
+
+        </div>
+        <p class="script-font mt-5 text-xl text-rose-100/55">Made with all my love ♡</p>
+      </section>
+
+      <audio id="background-music" src="01%20Adangaatha%20Asuran%20__%20SenSongsMp3.Com%201.mp3" preload="auto" loop></audio>
+    </main>
+
+    <script>
+      const loginForm = document.querySelector("#login-form");
+      const passwordInput = document.querySelector("#password");
+      const loginError = document.querySelector("#login-error");
+      const loginScreen = document.querySelector("#login-screen");
+      const surpriseScreen = document.querySelector("#surprise-screen");
+      const surpriseImage = document.querySelector("#surprise-image");
+      const imagePlaceholder = document.querySelector("#image-placeholder");
+      const backgroundMusic = document.querySelector("#background-music");
+      const typedMessage = document.querySelector("#typed-message");
+      const proposalQuestion = document.querySelector("#proposal-question");
+      const answerActions = document.querySelector("#answer-actions");
+      const yesMessage = document.querySelector("#yes-message");
+      const heartBurstLayer = document.querySelector("#heart-burst-layer");
+
+      const message = "Every little moment with you feels like my favourite story. You make ordinary days magical, and my heart feels at home whenever I’m with you.";
+      let typingStarted = false;
+
+      function startTyping() {
+        if (typingStarted) return;
+        typingStarted = true;
+        let index = 0;
+        typedMessage.classList.add("cursor");
+
+        function typeNextCharacter() {
+          if (index < message.length) {
+            typedMessage.textContent += message[index];
+            index += 1;
+            window.setTimeout(typeNextCharacter, 38);
+            return;
+          }
+
+          typedMessage.classList.remove("cursor");
+          proposalQuestion.classList.remove("hidden");
+          proposalQuestion.classList.add("proposal-arrive");
+          answerActions.classList.remove("hidden");
+          answerActions.classList.add("flex", "fade-in");
+        }
+
+        typeNextCharacter();
+      }
+
+      surpriseImage.addEventListener("load", () => {
+        surpriseImage.classList.add("photo-visible");
+        imagePlaceholder.classList.add("hidden");
+      });
+
+      surpriseImage.addEventListener("error", () => {
+        surpriseImage.classList.add("hidden");
+      });
+
+      loginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (passwordInput.value.replace(/\s+/g, "").toUpperCase() !== "LOVEYOU3000") {
+          loginError.classList.remove("hidden");
+          passwordInput.setAttribute("aria-invalid", "true");
+          passwordInput.focus();
+          return;
+        }
+
+        loginError.classList.add("hidden");
+        passwordInput.removeAttribute("aria-invalid");
+        loginScreen.classList.add("hidden");
+        surpriseScreen.classList.remove("hidden");
+        surpriseScreen.classList.add("glow-active");
+        surpriseScreen.classList.add("fade-in");
+        const photoSource = surpriseImage.dataset.src;
+        if (photoSource) {
+          surpriseImage.src = photoSource;
+        }
+        startTyping();
+
+        backgroundMusic.play().catch((error) => {
+          console.error("Background music could not be played:", error);
+        });
+      });
+
+      function showYesMessage() {
+        answerActions.classList.add("hidden");
+        proposalQuestion.classList.add("hidden");
+        yesMessage.classList.remove("hidden");
+        yesMessage.classList.add("proposal-arrive");
+        releaseHearts();
+      }
+
+      function releaseHearts() {
+        const colors = ["#f3a5bf", "#e879a5", "#ffd0df", "#c95d89"];
+        const hearts = Array.from({ length: 22 }, (_, index) => {
+          const heart = document.createElement("span");
+          heart.className = "heart-burst";
+          heart.textContent = index % 4 === 0 ? "♥" : "♡";
+          heart.style.setProperty("--heart-x", `${(index * 47 + 7) % 100}%`);
+          heart.style.setProperty("--heart-drift", `${(index % 2 === 0 ? 1 : -1) * (18 + (index % 5) * 12)}px`);
+          heart.style.setProperty("--heart-size", `${18 + (index % 4) * 8}px`);
+          heart.style.setProperty("--heart-color", colors[index % colors.length]);
+          heart.style.setProperty("--heart-duration", `${3.2 + (index % 4) * 0.35}s`);
+          heart.style.setProperty("--heart-delay", `${(index % 7) * 0.09}s`);
+          return heart;
+        });
+
+        heartBurstLayer.replaceChildren(...hearts);
+        window.setTimeout(() => heartBurstLayer.replaceChildren(), 5200);
+      }
+
+      document.querySelector("#yes-button").addEventListener("click", showYesMessage);
+      document.querySelector("#of-course-button").addEventListener("click", showYesMessage);
+    </script>
+  </body>
+</html>
